@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import './TodoItem.css'
+import { useTodoStore } from '../context/todo/TodoContext'
 
 const toInputDate = (time) => {
   const d = new Date(time)
@@ -10,19 +11,20 @@ const toInputDate = (time) => {
 }
 
 
-const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
+const TodoItem = ({ id, isDone, content, date }) => {
+  const {updateTodo,deleteTodo,toggleTodo}=useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
 
-  const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
+  const onChangeCheck = () => toggleTodo(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
       if (!editContent.trim()) return
 
-      onUpdate(id, {
+      updateTodo(id, {
         content: editContent,
         date: new Date(editDate).getTime()
       })
@@ -31,7 +33,7 @@ const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
   }
 
   const onClickDeleteButton =()=>{
-    onDelete(id)
+    deleteTodo(id)
   }
 
   return (
