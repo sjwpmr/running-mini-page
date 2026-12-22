@@ -13,10 +13,69 @@ body {
 
 .App {
     width: 500px;
+    max-width: calc(100% - 32px);
     margin: 60px auto;
     padding: 35px;
     background: #1c1c1c;
     border: 1px solid #303030;
     border-radius: 18px;
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+}
+
+.summary-section {
+    margin-bottom: 30px;
+}
+
+.summary-section h3 {
+    margin: 0 0 15px;
+    color: #999999;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px;
+    background: #242424;
+    border: 1px solid #333333;
+    border-radius: 12px;
+}
+
+.summary-card span {
+    color: #999999;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.summary-card strong {
+    color: #C8F902;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.summary-card small {
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .App {
+        padding: 22px;
+        margin: 20px auto;
+    }
+
+    .summary-card {
+        padding: 14px;
+    }
+
+    .summary-card strong {
+        font-size: 22px;
+    }
 }

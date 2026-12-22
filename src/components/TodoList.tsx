@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
+import { useState, type ChangeEvent } from 'react'
+import { useTodoStore } from '../context/todo/TodoContext'
 import TodoItem from './TodoItem'
 import './TodoList.css'
 
-const TodoList = ({ todos ,onUpdate,onDelete}) => {
+const TodoList = () => {
+    const { todos } = useTodoStore()
     const [search, setSearch] = useState('')
-    const onChangeSearch = (e) => {
+    const onChangeSearch = (e: ChangeEvent<HTMLInputElement>) => {
         setSearch(e.target.value)
 
     }
@@ -30,7 +32,7 @@ const TodoList = ({ todos ,onUpdate,onDelete}) => {
                 placeholder='검색어를 입력하세요' />
             <div className="todos-wrapper">
                 {filteredTodos.map((todo) => (
-                    <TodoItem key={todo.id} {...todo} onUpdate={onUpdate} onDelete={onDelete} />
+                    <TodoItem key={todo.id} {...todo} />
                 ))}
             </div>
         </div>

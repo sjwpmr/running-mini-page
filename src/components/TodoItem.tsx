@@ -1,37 +1,40 @@
-import React, { useState } from 'react'
+import { useState } from 'react'
+import type { Todo } from '../type'
+import { useTodoStore } from '../context/todo/TodoContext'
 import './TodoItem.css'
 
-const toInputDate = (time) => {
+const toInputDate = (time: number): string => {
   const d = new Date(time)
   const mm = String(d.getMonth() + 1).padStart(2, '0')
   const dd = String(d.getDate()).padStart(2, '0')
 
-  return `${d.getFullYear()}-${mm}-${dd} `
+  return `${d.getFullYear()}-${mm}-${dd}`
 }
 
 
-const TodoItem = ({ id, isDone, content, date, onUpdate,onDelete }) => {
+const TodoItem = ({ id, isDone, content, date }: Todo) => {
+  const { updateTodo, deleteTodo, toggleTodo } = useTodoStore()
 
   const [isEdit, setIsEdit] = useState(false)
   const [editContent, setEditContent] = useState(content)
   const [editDate, setEditDate] = useState(toInputDate(date))
 
-  const onChangeCheck = () => onUpdate(id, { isDone: !isDone })
+  const onChangeCheck = () => toggleTodo(id)
 
   const onClickUpdate = () => {
     if (isEdit) {
-      if (!editContent.trim()) return
+      if (!editContent.trim() || !editDate) return
 
-      onUpdate(id, {
+      updateTodo(id, {
         content: editContent,
-        date: new Date(editDate).getTime()
+        date: new Date(`${editDate}T00:00`).getTime()
       })
     }
     setIsEdit(!isEdit)
   }
 
   const onClickDeleteButton =()=>{
-    onDelete(id)
+    deleteTodo(id)
   }
 
   return (
